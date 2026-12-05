@@ -11,4 +11,4 @@ npm run dev
 
 Open http://localhost:3000. `npm run build` creates the production build.
 
-`node scripts/prepare-catalog.mjs` regenerates the product index, full product records, product detail files, and local image gallery from the supplied scrape files in the parent workspace.
+`node scripts/prepare-catalog.mjs` regenerates the product index, full product records, product detail files, and local image gallery from the supplied scrape files in the parent workspace ..
