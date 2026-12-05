@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import collectionIndex from "../../data/collections.json";
 import SiteFooter from "../components/SiteFooter";
+import DeliveryStrip from "../components/DeliveryStrip";
 
 type CollectionEntry = (typeof collectionIndex)[number];
 const alphabet = ["All", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
@@ -28,7 +29,7 @@ export default function CollectionsIndexView({ collections }: { collections: Col
         <nav className="main-nav" aria-label="Main navigation"><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections/combos">Combos</Link><Link href="/collections/stationery">Stationery</Link></nav>
         <Link className="bag-action" href="/"><span className="bag-label">Shop BooksNow</span><span>↗</span></Link>
       </header>
-      <div className="delivery-strip"><span className="delivery-icon">✦</span> Thoughtfully packed <i/><span>Delivery in 2–4 days</span><span className="strip-side">5% OFF above ₹699 <span>✳</span></span></div>
+      <DeliveryStrip/>
 
       <section className="collection-index-page">
         <div className="collection-breadcrumb"><Link href="/">Home</Link><span>›</span><span>Collections</span></div>

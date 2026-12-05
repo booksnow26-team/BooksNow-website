@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import collectionIndex from "../../data/collections.json";
 import catalog from "../../data/product-index.json";
 import SiteFooter from "../components/SiteFooter";
+import DeliveryStrip from "../components/DeliveryStrip";
 
 type Collection = (typeof collectionIndex)[number];
 type Product = (typeof catalog)[number];
@@ -159,7 +160,7 @@ export default function CollectionRouteView({ collection, initialSearch }: { col
       <nav className="main-nav" aria-label="Main navigation"><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections/combos">Combos</Link><Link href="/collections/stationery">Stationery</Link></nav>
       <Link className="bag-action" href="/collections/all"><span className="bag-label">Bag</span><span className="bag-count">{cartCount}</span></Link>
     </header>
-    <div className="delivery-strip"><span className="delivery-icon">✦</span> Thoughtfully packed <i/><span>Delivery in 2–4 days</span><span className="strip-side">5% OFF above ₹699 <span>✳</span></span></div>
+    <DeliveryStrip/>
 
     <section className="collection-route-page">
       <div className="collection-breadcrumb"><Link href="/">Home</Link><span>›</span><Link href="/collections">Collections</Link><span>›</span><span>{collection.title}</span></div>
