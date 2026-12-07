@@ -5,6 +5,8 @@ import Link from "next/link";
 import { FormEvent, ReactNode, useState } from "react";
 import catalog from "../../data/product-index.json";
 import { useStore } from "../../lib/store-context";
+import SiteFooter from "../components/SiteFooter";
+import DeliveryStrip from "../components/DeliveryStrip";
 
 type Product = (typeof catalog)[number];
 type AuthMode = "login" | "register" | "reset";
@@ -12,11 +14,15 @@ const money = (amount: number) => `₹${Math.round(amount).toLocaleString("en-IN
 
 function CustomerHeader() {
   const { cartCount } = useStore();
-  return <header className="customer-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav aria-label="Account navigation"><Link href="/collections">Shop</Link><Link href="/wishlist">Wishlist</Link><Link href="/account">Account</Link><Link href="/cart">Bag ({cartCount})</Link></nav></header>;
+  return <>
+    <div className="announcement"><span>Sign up and get 5% off your first order.</span><Link href="/account/register">Sign up now</Link></div>
+    <header className="customer-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav aria-label="Store navigation"><Link href="/collections">Shop</Link><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/wishlist">Saved</Link><Link href="/account">Account</Link><Link href="/cart">Bag ({cartCount})</Link></nav></header>
+    <DeliveryStrip/>
+  </>;
 }
 
 function PageShell({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
-  return <main className="customer-page"><CustomerHeader/><div className="customer-page-inner"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{children}</div></main>;
+  return <main className="customer-page"><CustomerHeader/><div className="customer-page-inner"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{children}</div><SiteFooter/></main>;
 }
 
 export function CartPage() {

@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="footer-brand-lockup" href="/" aria-label="BooksNow home">
-            <Image src="/images/logo.png" alt="BooksNow delivery logo" width={146} height={82}/>
+            <Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280}/>
           </Link>
           <p>Good books. Big plans.<br/>A little more you, every day.</p>
           <div className="social-dots"><a href="#instagram" aria-label="Instagram">ig</a><a href="#facebook" aria-label="Facebook">f</a><a href="#youtube" aria-label="YouTube">▶</a></div>

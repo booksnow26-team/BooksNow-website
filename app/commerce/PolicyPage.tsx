@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
+import DeliveryStrip from "../components/DeliveryStrip";
 
 const policies = {
   shipping: {
@@ -29,5 +30,5 @@ export type PolicyKind = keyof typeof policies;
 
 export default function PolicyPage({ kind }: { kind: PolicyKind }) {
   const policy = policies[kind];
-  return <main className="customer-page"><header className="customer-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav><Link href="/collections">Shop</Link><Link href="/contact">Contact</Link></nav></header><div className="customer-page-inner"><p className="eyebrow">BOOKSNOW INFORMATION</p><h1>{policy.title}</h1><section className="customer-card customer-empty"><p>{policy.message}</p><Link className="button-dark" href="/contact">Contact BOOKSNOW <span>→</span></Link></section></div><SiteFooter/></main>;
+  return <main className="customer-page"><div className="announcement"><span>Sign up and get 5% off your first order.</span><Link href="/account/register">Sign up now</Link></div><header className="customer-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav><Link href="/collections">Shop</Link><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/novel">Novels</Link><Link href="/contact">Contact</Link></nav></header><DeliveryStrip/><div className="customer-page-inner"><p className="eyebrow">BOOKSNOW INFORMATION</p><h1>{policy.title}</h1><section className="customer-card customer-empty"><p>{policy.message}</p><Link className="button-dark" href="/contact">Contact BOOKSNOW <span>→</span></Link></section></div><SiteFooter/></main>;
 }

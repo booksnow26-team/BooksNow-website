@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { canonical, canonicalPath, getConfiguredSiteUrl, indexingAllowed, siteDescription } from "../lib/seo";
 import { StoreProvider } from "../lib/store-context";
 import "./globals.css";
+import "./figma-theme.css";
 
 const siteUrl = getConfiguredSiteUrl();
 
