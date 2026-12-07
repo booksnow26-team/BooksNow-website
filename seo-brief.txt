@@ -1,0 +1,1061 @@
+# BOOKSNOW — Complete E-commerce SEO & Website Optimization
+## Master Instructions for AI Coding Agent
+
+**Project:** BOOKSNOW  
+**Business:** Online Books & Stationery Store  
+**Primary Market:** Rewari, Haryana, India  
+**Technology:** Existing Next.js application hosted on Vercel  
+**Primary Objective:** Complete on-page SEO, technical SEO, local SEO, e-commerce SEO, website performance optimization, and search engine indexing readiness.
+
+---
+
+# 1. YOUR ROLE
+
+Act as a Senior Technical SEO Specialist, Next.js Developer, E-commerce Architect, and Website Performance Engineer.
+
+Your responsibility is to audit, implement, test, and optimize the existing BOOKSNOW e-commerce website.
+
+Work directly within the existing repository.
+
+## Critical development rules
+
+1. First understand the complete existing project architecture.
+2. Identify whether the application uses Next.js App Router or Pages Router.
+3. Identify the existing frontend framework, styling system, API architecture, database, authentication and product management system.
+4. Preserve the existing design system, branding, components, and user experience.
+5. Do not unnecessarily rewrite existing components.
+6. Do not remove or break existing e-commerce functionality.
+7. Do not create dummy products, fake reviews, fake ratings, or fabricated business information.
+8. Reuse existing product data and APIs wherever possible.
+9. Follow Next.js best practices and official documentation.
+10. Implement changes incrementally and test them.
+11. Do not claim that Google indexing or ranking has been achieved without actual verification.
+12. Do not deploy to production without authorization.
+
+**Important:** Do not simply generate an SEO checklist. Actually inspect the source code, implement the required changes, and verify the results.
+
+---
+
+# 2. PHASE 1 — COMPLETE WEBSITE AUDIT
+
+Before modifying anything, perform a complete audit.
+
+### 2.1 Project architecture audit
+
+Inspect:
+
+- package.json
+- next.config.js / next.config.ts
+- tsconfig.json
+- app/ or pages/ directory
+- components/
+- public/
+- API routes
+- Database models
+- Product data structure
+- Authentication system
+- Cart and checkout functionality
+- Existing metadata
+- Existing sitemap and robots files
+- Vercel deployment configuration
+
+Determine:
+
+- Next.js version
+- React version
+- App Router or Pages Router
+- JavaScript or TypeScript
+- Server Components and Client Components usage
+- Existing rendering strategy
+- Existing image optimization
+- Existing SEO implementation
+
+### 2.2 SEO audit
+
+Check the following:
+
+- Missing page titles
+- Duplicate titles
+- Missing meta descriptions
+- Duplicate descriptions
+- Missing H1 headings
+- Incorrect heading hierarchy
+- Missing canonical URLs
+- Duplicate URLs
+- Broken internal links
+- Broken images
+- Missing image alt attributes
+- Missing Open Graph metadata
+- Missing Twitter metadata
+- Missing structured data
+- Missing XML sitemap
+- Incorrect robots.txt
+- Indexing problems
+- Redirect problems
+- Thin category content
+- Duplicate product descriptions
+
+### 2.3 Generate an audit report
+
+Create:
+
+`SEO_AUDIT_REPORT.md`
+
+Include:
+
+1. Existing implementation
+2. Issues discovered
+3. SEO problems by page
+4. Technical issues
+5. Missing features
+6. Recommended fixes
+7. Priority levels: Critical, High, Medium, Low
+
+Do not start making large changes until the initial audit is complete.
+
+---
+
+# 3. PHASE 2 — WEBSITE PAGE ARCHITECTURE
+
+Ensure the website has the following page structure wherever relevant.
+
+Do not create duplicate pages if equivalent functionality already exists.
+
+## A. Main shopping pages
+
+| Page | Suggested URL |
+|---|---|
+| Homepage | / |
+| All Products | /shop |
+| Books | /books |
+| Stationery | /stationery |
+| School Supplies | /school-supplies |
+| New Arrivals | /new-arrivals |
+| Best Sellers | /best-sellers |
+| Offers | /offers |
+| Search | /search |
+
+## B. Book category pages
+
+- /books/fiction
+- /books/non-fiction
+- /books/academic
+- /books/children-books
+- /books/competitive-exams
+- /books/reference-books
+- /books/comics
+- /books/novels
+
+Only create categories supported by the actual product catalog.
+
+## C. Stationery category pages
+
+- /stationery/notebooks
+- /stationery/pens
+- /stationery/pencils
+- /stationery/art-supplies
+- /stationery/office-supplies
+- /stationery/school-supplies
+- /stationery/craft-materials
+
+## D. Product pages
+
+Suggested structure:
+
+`/product/[slug]`
+
+Every product must have a unique, descriptive URL.
+
+Example:
+
+`/product/classmate-notebook-200-pages`
+
+Product pages should include:
+
+- Product name
+- Product images
+- Product description
+- Brand
+- SKU, if available
+- Price
+- Discounted price, if applicable
+- Availability
+- Product specifications
+- Product category
+- Related products
+- Breadcrumb navigation
+- Delivery information
+- Genuine customer reviews, if available
+
+Use existing product database fields.
+
+## E. Customer pages
+
+- /cart
+- /checkout
+- /account
+- /account/login
+- /account/register
+- /orders
+- /wishlist
+- /order-tracking
+
+These pages should be accessible to customers but generally should not appear as indexed search landing pages.
+
+## F. Business information pages
+
+Create or optimize:
+
+- /about-us
+- /contact-us
+- /faqs
+- /shipping-policy
+- /return-refund-policy
+- /privacy-policy
+- /terms-and-conditions
+- /cancellation-policy
+
+All policies must accurately reflect actual business operations.
+
+## G. Content marketing pages
+
+- /blog
+- /blog/[slug]
+
+Create a scalable blog architecture for future SEO content.
+
+Potential topics:
+
+- Best Books to Read for Beginners
+- Essential School Stationery Checklist
+- Best Notebooks for Students
+- How to Choose the Right School Supplies
+- Best Books for Competitive Exam Preparation
+
+Do not publish automatically generated low-quality articles.
+
+---
+
+# 4. PHASE 3 — ON-PAGE SEO IMPLEMENTATION
+
+Implement proper SEO metadata on every important indexable page.
+
+## 4.1 Page titles
+
+Each page must have a unique title.
+
+Suggested examples:
+
+Homepage:
+"BOOKSNOW – Online Book & Stationery Store in Rewari"
+
+Books:
+"Buy Books Online in Rewari | BOOKSNOW"
+
+Stationery:
+"Buy Stationery Online in Rewari | BOOKSNOW"
+
+School Supplies:
+"School Supplies Online in Rewari | BOOKSNOW"
+
+Product:
+"[Product Name] – Buy Online | BOOKSNOW"
+
+About Us:
+"About BOOKSNOW | Books & Stationery in Rewari"
+
+Keep titles descriptive, natural, and concise.
+
+Do not stuff keywords.
+
+## 4.2 Meta descriptions
+
+Write unique descriptions for every important page.
+
+Example homepage:
+
+"Discover books, school supplies and stationery at BOOKSNOW. Shop online in Rewari and enjoy convenient same-day delivery where available."
+
+Product descriptions should reflect actual product details.
+
+Do not use the same description across every product.
+
+## 4.3 Heading hierarchy
+
+Follow this structure:
+
+- One primary H1 describing the page.
+- H2 for main content sections.
+- H3 for subsections.
+
+Example:
+
+Homepage:
+
+H1: Books & Stationery Delivered to Your Door in Rewari
+
+H2: Explore Our Categories
+
+H2: Popular Books
+
+H2: School & Office Stationery
+
+H2: Why Shop with BOOKSNOW?
+
+H2: Frequently Asked Questions
+
+Avoid using headings only for visual styling.
+
+## 4.4 Image SEO
+
+Optimize all product and category images.
+
+Requirements:
+
+- Descriptive image filenames where practical.
+- Meaningful alt attributes.
+- Next.js Image component where appropriate.
+- Proper width and height.
+- Responsive image sizes.
+- WebP or AVIF where supported.
+- Lazy loading for below-the-fold images.
+- Prioritize the actual LCP image.
+- Avoid lazy-loading the main hero image if it is the LCP element.
+
+Example:
+
+Filename:
+`classmate-spiral-notebook-200-pages.webp`
+
+Alt:
+"Classmate spiral notebook with 200 pages"
+
+Do not add keyword-stuffed alt text.
+
+## 4.5 Internal linking
+
+Implement logical internal links.
+
+Examples:
+
+Homepage → Books → Category → Product
+
+Homepage → Stationery → Notebooks → Product
+
+Product → Related Products
+
+Blog → Relevant Categories
+
+Category → Featured Products
+
+Breadcrumbs → Parent Categories
+
+Avoid orphan pages.
+
+---
+
+# 5. PHASE 4 — NEXT.JS TECHNICAL SEO
+
+Implement the following according to the installed Next.js version and router architecture.
+
+## 5.1 Metadata API
+
+For App Router, use Next.js Metadata API.
+
+Implement:
+
+- metadataBase
+- title templates
+- default title
+- description
+- canonical URLs
+- robots metadata
+- Open Graph metadata
+- Twitter metadata
+
+Use dynamic metadata for:
+
+- Products
+- Categories
+- Blog articles
+
+For Pages Router, use the appropriate Head component instead.
+
+Never duplicate metadata across routes unnecessarily.
+
+## 5.2 Canonical URLs
+
+Set the correct canonical URL on every indexable page.
+
+Example:
+
+https://yourdomain.com/books
+
+Ensure:
+
+- Consistent HTTPS URLs.
+- One preferred hostname.
+- No duplicate trailing-slash versions.
+- No unnecessary query parameters in canonicals.
+- Product canonical URLs point to the preferred product URL.
+
+Do not canonicalize every category to the homepage.
+
+## 5.3 XML Sitemap
+
+Implement a dynamic XML sitemap.
+
+For App Router, use:
+
+`app/sitemap.ts`
+
+Include:
+
+- Homepage
+- Indexable category pages
+- Active product pages
+- Important business pages
+- Published blog articles
+
+Requirements:
+
+- Generate URLs using the actual production domain.
+- Exclude private and non-indexable pages.
+- Exclude deleted or unpublished products.
+- Use accurate lastModified values.
+- Support sitemap indexing if the catalog exceeds sitemap limits.
+
+Do not manually maintain hundreds of product URLs.
+
+## 5.4 Robots.txt
+
+Implement:
+
+`app/robots.ts`
+
+Allow search engines to crawl public pages.
+
+Protect private or sensitive routes appropriately.
+
+Suggested exclusions:
+
+- /cart
+- /checkout
+- /account
+- /orders
+- Internal API routes
+
+Important: A robots.txt disallow rule prevents crawling, not necessarily indexing. Use noindex metadata for pages that should not appear in search results, and ensure they remain crawlable if Google needs to read that directive.
+
+Never accidentally block:
+
+- Homepage
+- Books
+- Stationery
+- Categories
+- Products
+- CSS
+- JavaScript
+- Product images
+
+## 5.5 HTTP and URL handling
+
+Check:
+
+- HTTPS
+- Redirects from non-preferred hostname
+- 301 redirects for permanently changed URLs
+- 404 responses for genuinely missing products
+- No unnecessary redirect chains
+- No soft 404 pages
+
+Do not redirect every missing product to the homepage.
+
+---
+
+# 6. PHASE 5 — STRUCTURED DATA / SCHEMA MARKUP
+
+Implement JSON-LD structured data using accurate existing business and product information.
+
+Prioritize the following schemas.
+
+## 6.1 Organization Schema
+
+Include:
+
+- Business name: BOOKSNOW
+- Website URL
+- Logo URL
+- Contact information, if verified
+- Social media profiles, if available
+
+## 6.2 LocalBusiness Schema
+
+Use the most appropriate supported subtype based on the actual business model.
+
+Only include verified details:
+
+- Business name
+- Physical address, if applicable
+- Telephone number
+- Opening hours
+- Geographic coordinates, if verified
+- Website
+- Service area, where supported
+
+Do not invent a shop address if BOOKSNOW is an online-only business.
+
+## 6.3 Product Schema
+
+Add product structured data to individual product pages.
+
+Include available information:
+
+- Product name
+- Description
+- Image
+- SKU
+- Brand
+- Price
+- Currency: INR
+- Availability
+- Product URL
+
+Use valid Offer information.
+
+Do not add fabricated:
+
+- Ratings
+- Reviews
+- Aggregate ratings
+- Discounts
+- Availability claims
+
+## 6.4 BreadcrumbList Schema
+
+Implement breadcrumbs on:
+
+- Product pages
+- Book categories
+- Stationery categories
+- Blog articles
+
+Ensure breadcrumb schema matches the visible navigation.
+
+## 6.5 Article Schema
+
+Implement for published blog posts.
+
+Include:
+
+- Headline
+- Description
+- Author
+- Publication date
+- Modified date
+- Featured image
+- Canonical article URL
+
+Validate structured data with Google's Rich Results Test and Schema.org Validator.
+
+---
+
+# 7. PHASE 6 — LOCAL SEO FOR REWARI
+
+BOOKSNOW's primary local target market is Rewari, Haryana.
+
+Optimize for relevant local searches.
+
+Target keyword themes:
+
+Primary:
+- Online Book Store in Rewari
+- Stationery Shop in Rewari
+- Books Online in Rewari
+
+Secondary:
+- School Books Delivery in Rewari
+- Stationery Home Delivery in Rewari
+- Buy Notebooks Online in Rewari
+- School Supplies in Rewari
+- Same Day Book Delivery in Rewari
+
+Implement:
+
+1. Clear local business information.
+2. Accurate contact details.
+3. Rewari-specific homepage messaging.
+4. Local delivery information.
+5. Relevant local keywords.
+6. Google Business Profile recommendations and setup guidance, if the business is eligible.
+7. Consistent business information across legitimate listings.
+8. LocalBusiness schema only where appropriate.
+
+Create a dedicated Rewari landing page only if it adds genuinely useful local information.
+
+Do not create multiple duplicate location pages for keyword manipulation.
+
+Do not claim delivery to locations that are not actually serviced.
+
+---
+
+# 8. PHASE 7 — E-COMMERCE SEO OPTIMIZATION
+
+Optimize the product discovery and shopping experience.
+
+## 8.1 Product categories
+
+Every category page should contain:
+
+- Unique title
+- Unique meta description
+- H1
+- Category introduction
+- Relevant product listings
+- Internal links
+- Breadcrumbs
+- Appropriate pagination
+- Canonical URL
+
+Avoid thin category pages with only a heading and no useful content.
+
+## 8.2 Product pages
+
+Ensure:
+
+- Unique product URLs.
+- Unique metadata.
+- Product-specific descriptions.
+- Correct price information.
+- Accurate stock status.
+- High-quality images.
+- Structured data.
+- Breadcrumbs.
+- Related products.
+
+Use real product database information.
+
+## 8.3 Faceted navigation and filters
+
+Inspect filters such as:
+
+- Price
+- Brand
+- Category
+- Availability
+- Product type
+
+Prevent search engines from crawling unlimited combinations of filter URLs.
+
+Define an indexing strategy:
+
+- Important curated categories: index.
+- Unnecessary filter combinations: generally noindex or otherwise control crawling.
+- Sorting parameters: avoid creating duplicate indexable pages.
+- Search result pages: generally noindex.
+
+Preserve useful navigation for users.
+
+## 8.4 Pagination
+
+Implement crawlable pagination.
+
+Requirements:
+
+- Unique URLs for paginated content.
+- Correct canonical strategy.
+- Accessible product links.
+- Do not hide all products behind client-side interactions.
+- Ensure search engines can discover subsequent pages.
+
+---
+
+# 9. PHASE 8 — WEBSITE PERFORMANCE
+
+Optimize performance without compromising visual quality.
+
+## Core Web Vitals
+
+Target Google's recommended thresholds:
+
+| Metric | Good target |
+|---|---|
+| LCP | ≤ 2.5 seconds |
+| INP | ≤ 200 ms |
+| CLS | ≤ 0.1 |
+
+Inspect and optimize:
+
+- Largest Contentful Paint
+- Interaction to Next Paint
+- Cumulative Layout Shift
+- JavaScript bundle size
+- Image loading
+- Font loading
+- Third-party scripts
+- API response time
+- Unnecessary client-side rendering
+- Layout stability
+
+## Next.js optimizations
+
+Use:
+
+- next/image
+- next/font
+- Server Components where suitable
+- Dynamic imports for heavy components
+- Appropriate caching
+- Static generation for suitable pages
+- Incremental Static Regeneration where useful
+- Optimized API calls
+- Responsive image sizing
+
+Do not convert every component to a Server Component if existing interactivity requires client-side rendering.
+
+Test using:
+
+- Google PageSpeed Insights
+- Lighthouse
+- Chrome DevTools
+- Vercel deployment analytics, if available
+
+Report actual measurements rather than estimated performance scores.
+
+---
+
+# 10. PHASE 9 — GOOGLE SEARCH CONSOLE & ANALYTICS
+
+Prepare the website for search performance monitoring.
+
+## Google Search Console
+
+Provide instructions for:
+
+1. Adding the production domain.
+2. DNS verification.
+3. Submitting sitemap.xml.
+4. Checking indexing status.
+5. Inspecting individual product URLs.
+6. Reviewing crawl errors.
+7. Monitoring Core Web Vitals.
+8. Reviewing search queries and impressions.
+
+Do not claim successful verification unless actual access and verification are available.
+
+## Google Analytics 4
+
+Check whether GA4 is already installed.
+
+If missing, prepare an implementation using the existing analytics architecture.
+
+Recommended e-commerce events:
+
+- view_item_list
+- select_item
+- view_item
+- add_to_cart
+- remove_from_cart
+- view_cart
+- begin_checkout
+- add_shipping_info
+- add_payment_info
+- purchase
+
+Use accurate transaction IDs, values, currency and product identifiers.
+
+Prevent duplicate purchase events.
+
+Do not expose sensitive customer information in analytics events.
+
+---
+
+# 11. PHASE 10 — TRUST, CONTENT & CONVERSION SEO
+
+Improve customer trust and organic landing page quality.
+
+Optimize:
+
+### Homepage
+
+Include:
+
+- Clear BOOKSNOW branding.
+- Main shopping proposition.
+- Books and stationery categories.
+- Featured products.
+- Best sellers, if supported by actual sales data.
+- Same-day delivery messaging where available.
+- Customer support information.
+- Relevant FAQs.
+- Internal category links.
+
+### About Us
+
+Explain:
+
+- What BOOKSNOW offers.
+- What customers can buy.
+- The business's local focus.
+- Its shopping and delivery experience.
+- Its customer service approach.
+
+Do not invent company history.
+
+### Contact Us
+
+Include actual available:
+
+- Phone number
+- Email
+- Business address, if applicable
+- Customer support hours
+- Contact form
+
+### FAQ
+
+Add useful questions, for example:
+
+- What products are available on BOOKSNOW?
+- Does BOOKSNOW deliver in Rewari?
+- How can I place an order?
+- What payment methods are accepted?
+- How can I track my order?
+- What is the return policy?
+- Is same-day delivery available?
+
+Answers must match actual business operations.
+
+---
+
+# 12. PHASE 11 — SECURITY & INDEXING PROTECTION
+
+Ensure:
+
+- Private account data is not publicly accessible.
+- Checkout pages do not expose sensitive information.
+- API endpoints are appropriately secured.
+- Environment variables are not exposed.
+- No secret keys are committed.
+- Authentication routes work correctly.
+- Customer information is not included in public metadata.
+- Unpublished products are not exposed in the sitemap.
+- Deleted products return appropriate responses or redirects.
+
+Do not break authentication or checkout functionality during SEO implementation.
+
+---
+
+# 13. PHASE 12 — TESTING & VALIDATION
+
+After implementation, run a full testing process.
+
+### Technical tests
+
+- npm run build
+- npm run lint, if configured
+- TypeScript checks, if configured
+- Test all major routes.
+- Test sitemap.xml.
+- Test robots.txt.
+- Test canonical URLs.
+- Test metadata rendering.
+- Test JSON-LD output.
+- Test redirects.
+- Test missing product URLs.
+- Test mobile layouts.
+
+### SEO validation
+
+Use:
+
+1. Google Search Console URL Inspection.
+2. Google Rich Results Test.
+3. Schema.org Validator.
+4. Google PageSpeed Insights.
+5. Lighthouse.
+6. Mobile-Friendly responsive testing.
+
+Inspect the rendered HTML, not only the source JSX.
+
+Ensure important SEO content and metadata are available in the rendered response.
+
+### Final route checklist
+
+Verify at least:
+
+- Homepage
+- Shop
+- Books
+- Stationery
+- Every important category
+- Individual product page
+- About Us
+- Contact Us
+- FAQ
+- Blog
+- Cart
+- Checkout
+- Account
+
+---
+
+# 14. PHASE 13 — VERCEL DEPLOYMENT READINESS
+
+The website is hosted on Vercel.
+
+Before production deployment:
+
+1. Verify production domain configuration.
+2. Verify HTTPS.
+3. Check environment variables.
+4. Confirm the correct production canonical domain.
+5. Check redirects.
+6. Verify sitemap accessibility.
+7. Verify robots.txt accessibility.
+8. Check production metadata.
+9. Check production structured data.
+10. Test critical shopping functionality.
+11. Verify that preview deployments are not accidentally indexed.
+
+Use a staging or preview deployment for testing where possible.
+
+Do not push breaking changes to production.
+
+Do not change DNS records or production configuration without authorization.
+
+---
+
+# 15. EXPECTED DELIVERABLES
+
+Create the following documentation in the project repository:
+
+| File | Purpose |
+|---|---|
+| SEO_AUDIT_REPORT.md | Initial website SEO audit |
+| SEO_IMPLEMENTATION_REPORT.md | Completed SEO implementation |
+| SEO_PAGE_MAPPING.md | Page URLs and metadata mapping |
+| SEO_KEYWORD_STRATEGY.md | Target keywords and page mapping |
+| SEO_TEST_REPORT.md | Validation and testing results |
+| GOOGLE_SEARCH_CONSOLE_SETUP.md | Search Console setup guide |
+| SEO_MAINTENANCE_GUIDE.md | Future SEO maintenance instructions |
+
+Also implement the actual changes in the application.
+
+Documentation alone does not count as completed implementation.
+
+---
+
+# 16. IMPLEMENTATION PRIORITY
+
+Follow this sequence.
+
+| Priority | Task |
+|---|---|
+| P0 | Audit existing website and prevent regressions |
+| P1 | Homepage and core category metadata |
+| P1 | Product page SEO |
+| P1 | Sitemap and robots.txt |
+| P1 | Canonical URLs |
+| P1 | Product structured data |
+| P2 | Breadcrumb and Organization schema |
+| P2 | Image optimization |
+| P2 | Internal linking |
+| P2 | Local SEO |
+| P2 | Core Web Vitals |
+| P3 | Blog architecture |
+| P3 | Analytics and e-commerce events |
+| P3 | Content marketing strategy |
+
+Complete critical technical and shopping functionality checks before production release.
+
+---
+
+# 17. FINAL REPORT FORMAT
+
+After completing the entire task, provide a detailed final report.
+
+Use this format:
+
+## A. Project Summary
+- Website architecture
+- Next.js version
+- Rendering strategy
+- Existing SEO status
+
+## B. Work Completed
+- On-page SEO
+- Technical SEO
+- Local SEO
+- E-commerce SEO
+- Structured data
+- Performance optimization
+
+## C. Pages Optimized
+Provide a table containing:
+- Page URL
+- Title
+- Meta description
+- Canonical status
+- Indexing status
+
+## D. Technical Implementation
+List:
+- Files created
+- Files modified
+- Components modified
+- New metadata configuration
+- Sitemap and robots configuration
+- Schema implementations
+
+## E. Testing Results
+Show actual results for:
+- Production build
+- Linting
+- Sitemap
+- Robots
+- Structured data
+- Lighthouse
+- Core Web Vitals, if field data exists
+
+## F. Pending Tasks
+Clearly identify tasks requiring:
+- Google Search Console access
+- Google Business Profile access
+- DNS verification
+- Analytics credentials
+- Business information
+- Manual approval
+
+## G. Recommendations
+List the next 30 days of SEO improvements.
+
+---
+
+# 18. FINAL EXECUTION INSTRUCTION
+
+Start by auditing the existing BOOKSNOW repository.
+
+Then proceed phase by phase.
+
+For every phase:
+
+1. Inspect the existing implementation.
+2. Identify problems.
+3. Implement the necessary changes.
+4. Run relevant tests.
+5. Fix any regressions.
+6. Document completed work.
+7. Move to the next phase.
+
+If business information, product data, credentials, or external access is missing, do not fabricate it. Record the dependency and continue with tasks that can be completed safely.
+
+Do not stop after generating the audit report. Continue implementing all tasks that are possible within the available repository and permissions.
+
+**Definition of Done:**
+
+BOOKSNOW should have a clean, crawlable, technically optimized Next.js e-commerce architecture, unique metadata on important pages, accurate structured data, dynamically generated sitemaps, correct indexing controls, optimized product and category pages, and a documented local SEO strategy for Rewari.
+
+The final goal is to make BOOKSNOW ready for search engine discovery and long-term organic growth, without compromising the existing shopping experience or website functionality.
+
+**Start with Phase 1: Complete Website Audit.**
