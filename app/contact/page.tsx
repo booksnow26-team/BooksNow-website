@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
 import DeliveryStrip from "../components/DeliveryStrip";
+import { canonical, canonicalPath } from "../../lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact BooksNow | We’re here to help",
+  title: "Contact Us",
   description: "Get in touch with BooksNow by email or phone, or visit us in Rewari, Haryana.",
+  alternates: { canonical: canonical("/contact") || canonicalPath("/contact") },
 };
 
 export default function ContactPage() {
@@ -14,9 +16,9 @@ export default function ContactPage() {
     <main className="contact-page-shell">
       <div className="announcement"><span className="announcement-spark">✳</span> Books for every next chapter <span className="announcement-divider">·</span> <strong>5% OFF on orders above ₹699</strong></div>
       <header className="site-header collection-header">
-        <Link className="brand" href="/"><Image src="/images/logo.png" alt="BooksNow" width={56} height={56} priority/><span className="brand-name">BooksNow</span></Link>
+        <Link className="brand" href="/" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link>
         <nav className="main-nav" aria-label="Main navigation"><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections/combos">Combos</Link><Link href="/collections/stationery">Stationery</Link></nav>
-        <Link className="bag-action" href="/collections/all"><span className="bag-label">Shop BooksNow</span><span>↗</span></Link>
+        <Link className="bag-action" href="/collections"><span className="bag-label">Shop BooksNow</span><span>↗</span></Link>
       </header>
       <DeliveryStrip/>
 

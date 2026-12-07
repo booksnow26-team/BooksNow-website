@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import catalog from "../data/product-index.json";
 import SiteFooter from "./components/SiteFooter";
 import DeliveryStrip from "./components/DeliveryStrip";
+import { useStore } from "../lib/store-context";
 
 type Product = (typeof catalog)[number];
 type ProductDetail = Product & {
@@ -38,7 +40,7 @@ function ProductCard({ product, onAdd, liked, onLike, onView }: { product: Produ
         <button className="quick-add" disabled={!product.available} onClick={() => onAdd(product)}>{product.available ? <><span>+</span> Quick add</> : "Sold out"}</button>
       </div>
       <div className="product-meta"><span>{product.category}</span><span className="meta-dot">·</span><span>{product.author}</span></div>
-      <h3>{product.title}</h3>
+      <h3><Link href={`/product/${product.handle}`}>{product.title}</Link></h3>
       <div className="price-row"><strong>{money(product.price)}</strong>{product.compareAt > product.price && <del>{money(product.compareAt)}</del>}</div>
     </article>
   );
@@ -48,8 +50,7 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState<Category>("All books");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
-  const [cart, setCart] = useState<Record<string, { product: Product; quantity: number }>>({});
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const { cart, cartCount, subtotal, favorites, addToCart: addProductToCart, changeQuantity: changeCartQuantity, toggleFavorite } = useStore();
   const [showFavorites, setShowFavorites] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [productDetail, setProductDetail] = useState<ProductDetail | null>(null);
@@ -59,9 +60,6 @@ export default function HomePage() {
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [newsletterJoined, setNewsletterJoined] = useState(false);
-  const [checkoutNote, setCheckoutNote] = useState(false);
-  const cartCount = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = Object.values(cart).reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   const filtered = useMemo(() => {
     let list = catalog.filter((product) => {
@@ -77,19 +75,11 @@ export default function HomePage() {
   }, [activeCategory, search, sort, showFavorites, favorites]);
 
   function addToCart(product: Product) {
-    setCart((current) => ({ ...current, [product.id]: { product, quantity: (current[product.id]?.quantity ?? 0) + 1 } }));
+    addProductToCart(product);
     setCartOpen(true);
   }
   function changeQuantity(id: string, delta: number) {
-    setCart((current) => {
-      const line = current[id];
-      if (!line) return current;
-      if (line.quantity + delta <= 0) { const next = { ...current }; delete next[id]; return next; }
-      return { ...current, [id]: { ...line, quantity: line.quantity + delta } };
-    });
-  }
-  function toggleFavorite(id: string) {
-    setFavorites((current) => { const next = new Set(current); next.has(id) ? next.delete(id) : next.add(id); return next; });
+    changeCartQuantity(id, delta);
   }
   function showCategory(category: Category) {
     setActiveCategory(category);
@@ -120,12 +110,14 @@ export default function HomePage() {
       <div className="announcement"><span className="announcement-spark">✳</span> A little something for your next big thing <span className="announcement-divider">·</span> <strong>5% OFF on orders above ₹699</strong> <span className="announcement-arrow">↗</span></div>
       <header className="site-header">
         <button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation"><span/><span/><span/></button>
-        <a className="brand" href="#top" aria-label="BooksNow home"><Image src="/images/logo.png" alt="BooksNow mark" width={56} height={56} priority /><span className="brand-name">BooksNow</span></a>
+        <a className="brand" href="#top" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority /></a>
         <nav className={`main-nav ${mobileMenu ? "nav-open" : ""}`} aria-label="Main navigation">
           {(["Exams", "School", "Novels", "Gifting", "Combos", "Stationery"] as const).map((label) => <button key={label} onClick={() => { const handle = { Exams: "competitive-exam-books", School: "school-books", Novels: "novel", Gifting: "gift-items", Combos: "combos", Stationery: "stationery" }[label]; window.location.assign(`/collections/${handle}`); }}>{label}{label === "Exams" && <span className="nav-chevron">⌄</span>}</button>)}
         </nav>
         <div className="header-actions">
           <label className="header-search"><SearchIcon/><input aria-label="Search books" placeholder="Find your next read" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(8); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }}/><kbd>⌘ K</kbd></label>
+          <Link className="account-header-link" href="/account">Account</Link>
+          <Link className="account-header-link" href="/wishlist">Saved</Link>
           <button className={`icon-action favourites-action ${showFavorites ? "favorite-active" : ""}`} aria-label={`Favourites, ${favorites.size} saved`} onClick={() => { setActiveCategory("All books"); setSearch(""); setShowFavorites(!showFavorites); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }}><HeartIcon filled={showFavorites}/></button>
           <button className="bag-action" aria-label={`Open bag, ${cartCount} items`} onClick={() => setCartOpen(true)}><BagIcon/><span className="bag-label">Bag</span><span className="bag-count">{cartCount}</span></button>
         </div>
@@ -136,7 +128,7 @@ export default function HomePage() {
         <div className="hero-copy">
           <div className="eyebrow"><span/> THE GOOD STUFF STARTS HERE</div>
           <h1>Big plans.<br/>Better <em>books.</em></h1>
-          <p>From the first page to the final answer, find the books that help you get where you’re going.</p>
+          <p>Based in Rewari, BOOKSNOW brings together exam preparation books, school books, novels and stationery for your next step.</p>
           <div className="hero-ctas"><button className="button-dark" onClick={() => showCategory("Exams")}>Explore exam books <ArrowIcon/></button><button className="text-link" onClick={() => showCategory("All books")}>Take a look around <span>↗</span></button></div>
           <div className="hero-note"><div className="avatar-stack"><span>📚</span><span>✍️</span><span>🌱</span></div><span>Loved by readers &amp; learners<br/><strong>all across India</strong></span><span className="rating-stars">★★★★★</span></div>
           <span className="scribble scribble-one">✳</span><span className="scribble scribble-two">↗</span>
@@ -185,7 +177,7 @@ export default function HomePage() {
 
       <SiteFooter/>
 
-      {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}><div className="drawer-header"><div><span className="eyebrow"><span/> YOUR LITTLE STACK</span><h2>Your bag <i>({cartCount})</i></h2></div><button className="close-drawer" onClick={() => setCartOpen(false)} aria-label="Close bag"><CloseIcon/></button></div>{cartCount === 0 ? <div className="cart-empty"><div>📚</div><h3>A good book belongs in here.</h3><p>Find something that feels like your next chapter.</p><button className="button-dark" onClick={() => setCartOpen(false)}>Back to the books <ArrowIcon/></button></div> : <><div className="cart-offer">✳ <span>{subtotal > 699 ? "Your 5% order discount is ready." : <>Add <b>{money(Math.max(0, 700 - subtotal))}</b> more to unlock 5% off.</>}</span></div><div className="cart-lines">{Object.values(cart).map(({ product, quantity }) => <div className="cart-line" key={product.id}><div className="cart-thumb"><Image src={product.image} alt={product.title} fill sizes="80px"/></div><div className="cart-line-copy"><span>{product.category}</span><h3>{product.title}</h3><b>{money(product.price)}</b><div className="quantity-control"><button onClick={() => changeQuantity(product.id, -1)} aria-label="Decrease quantity">−</button><span>{quantity}</span><button onClick={() => changeQuantity(product.id, 1)} aria-label="Increase quantity">+</button></div></div><button className="remove-line" onClick={() => changeQuantity(product.id, -quantity)} aria-label="Remove item"><CloseIcon/></button></div>)}</div><div className="cart-footer"><div className="subtotal-row"><span>Subtotal</span><strong>{money(subtotal)}</strong></div>{subtotal > 699 && <div className="subtotal-row discount-row"><span>5% offer</span><strong>−{money(subtotal * 0.05)}</strong></div>}{subtotal > 699 && <div className="subtotal-row total-row"><span>Estimated total</span><strong>{money(subtotal * 0.95)}</strong></div>}<p>Shipping, taxes &amp; any lovely surprises calculated at checkout.</p><button className="checkout-button" onClick={() => setCheckoutNote(true)}>Continue to checkout <ArrowIcon/></button>{checkoutNote && <p className="checkout-note">Online checkout is coming soon. Your bag is saved here while you browse.</p>}<button className="keep-browsing" onClick={() => setCartOpen(false)}>Keep browsing</button></div></>}</aside></div>}
+      {cartOpen && <div className="drawer-backdrop" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}><div className="drawer-header"><div><span className="eyebrow"><span/> YOUR LITTLE STACK</span><h2>Your bag <i>({cartCount})</i></h2></div><button className="close-drawer" onClick={() => setCartOpen(false)} aria-label="Close bag"><CloseIcon/></button></div>{cartCount === 0 ? <div className="cart-empty"><div>📚</div><h3>A good book belongs in here.</h3><p>Find something that feels like your next chapter.</p><button className="button-dark" onClick={() => setCartOpen(false)}>Back to the books <ArrowIcon/></button></div> : <><div className="cart-offer">✳ <span>{subtotal > 699 ? "Your 5% order discount is ready." : <>Add <b>{money(Math.max(0, 700 - subtotal))}</b> more to unlock 5% off.</>}</span></div><div className="cart-lines">{Object.values(cart).map(({ product, quantity }) => <div className="cart-line" key={product.id}><div className="cart-thumb"><Image src={product.image} alt={product.title} fill sizes="80px"/></div><div className="cart-line-copy"><span>{product.category}</span><h3>{product.title}</h3><b>{money(product.price)}</b><div className="quantity-control"><button onClick={() => changeQuantity(product.id, -1)} aria-label="Decrease quantity">−</button><span>{quantity}</span><button onClick={() => changeQuantity(product.id, 1)} aria-label="Increase quantity">+</button></div></div><button className="remove-line" onClick={() => changeQuantity(product.id, -quantity)} aria-label="Remove item"><CloseIcon/></button></div>)}</div><div className="cart-footer"><div className="subtotal-row"><span>Subtotal</span><strong>{money(subtotal)}</strong></div>{subtotal > 699 && <div className="subtotal-row discount-row"><span>5% offer</span><strong>−{money(subtotal * 0.05)}</strong></div>}{subtotal > 699 && <div className="subtotal-row total-row"><span>Estimated total</span><strong>{money(subtotal * 0.95)}</strong></div>}<p>Shipping and any applicable offer will be confirmed when checkout is enabled.</p><Link className="checkout-button" href="/cart" onClick={() => setCartOpen(false)}>View shopping bag <ArrowIcon/></Link><button className="keep-browsing" onClick={() => setCartOpen(false)}>Keep browsing</button></div></>}</aside></div>}
       {selectedProduct && <div className="product-modal-backdrop" onClick={() => setSelectedProduct(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selectedProduct.title} onClick={(event) => event.stopPropagation()}><button className="close-drawer modal-close" onClick={() => setSelectedProduct(null)} aria-label="Close product"><CloseIcon/></button><div className="modal-product-gallery"><div className="modal-product-art"><Image src={productDetail?.images[selectedImage]?.localSrc || selectedProduct.image} alt={selectedProduct.title} fill sizes="(max-width: 700px) 80vw, 360px"/></div>{productDetail && productDetail.images.length > 1 && <div className="modal-thumbnails">{productDetail.images.map((image, index) => <button className={selectedImage === index ? "thumbnail-active" : ""} key={image.id} onClick={() => setSelectedImage(index)} aria-label={`View product image ${index + 1}`}><Image src={image.localSrc} alt="" fill sizes="64px"/></button>)}</div>}</div><div className="modal-product-copy"><div className="eyebrow"><span/> {selectedProduct.category.toUpperCase()} · {selectedProduct.productType.toUpperCase()}</div><h2>{selectedProduct.title}</h2><div className="modal-price"><strong>{money(selectedProduct.price)}</strong>{selectedProduct.compareAt > selectedProduct.price && <del>{money(selectedProduct.compareAt)}</del>}</div>{detailLoading ? <p>Loading product details…</p> : productDetail && <><div className="product-facts"><span>SKU <b>{productDetail.variants[0]?.sku || "—"}</b></span><span>Availability <b>{selectedProduct.available ? "In stock" : "Sold out"}</b></span>{productDetail.variants[0]?.grams ? <span>Weight <b>{productDetail.variants[0].grams.toLocaleString()} g</b></span> : null}</div><p className="modal-description">{plainDescription(productDetail.body_html)}</p><div className="modal-tag-list">{productDetail.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></>}{!detailLoading && !productDetail && <p>Product description isn’t available right now.</p>}<button className="button-dark" disabled={!selectedProduct.available} onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>{selectedProduct.available ? "Add to bag" : "Sold out"} <BagIcon/></button><span className="modal-delivery">✳ Fast home delivery in Rewari &amp; Delhi NCR in 2–3 days* · *On minimum order</span></div></section></div>}
     </main>
   );

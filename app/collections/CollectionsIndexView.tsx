@@ -25,7 +25,7 @@ export default function CollectionsIndexView({ collections }: { collections: Col
     <main>
       <div className="announcement"><span className="announcement-spark">✳</span> Books for every next chapter <span className="announcement-divider">·</span> <strong>5% OFF on orders above ₹699</strong></div>
       <header className="site-header collection-header">
-        <Link className="brand" href="/"><Image src="/images/logo.png" alt="BooksNow mark" width={56} height={56} priority/><span className="brand-name">BooksNow</span></Link>
+        <Link className="brand" href="/" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link>
         <nav className="main-nav" aria-label="Main navigation"><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections/combos">Combos</Link><Link href="/collections/stationery">Stationery</Link></nav>
         <Link className="bag-action" href="/"><span className="bag-label">Shop BooksNow</span><span>↗</span></Link>
       </header>

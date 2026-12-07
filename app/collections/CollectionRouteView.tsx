@@ -7,6 +7,7 @@ import collectionIndex from "../../data/collections.json";
 import catalog from "../../data/product-index.json";
 import SiteFooter from "../components/SiteFooter";
 import DeliveryStrip from "../components/DeliveryStrip";
+import { useStore } from "../../lib/store-context";
 
 type Collection = (typeof collectionIndex)[number];
 type Product = (typeof catalog)[number];
@@ -49,7 +50,7 @@ function BookCard({ product, onOpen, onAdd }: { product: Product; onOpen: (produ
       <Image src={product.image} alt={product.title} fill sizes="(max-width: 640px) 45vw, (max-width: 1000px) 28vw, 220px"/>
     </button>
     <div className="product-meta"><span>{product.category}</span><span className="meta-dot">·</span><span>{product.publisher}</span></div>
-    <h2><button onClick={() => onOpen(product)}>{product.title}</button></h2>
+    <h2><Link href={`/product/${product.handle}`}>{product.title}</Link></h2>
     <div className="price-row"><strong>{money(product.price)}</strong>{product.compareAt > product.price && <del>{money(product.compareAt)}</del>}</div>
     <button className="collection-add-button" disabled={!product.available} onClick={() => onAdd(product)}>{product.available ? "Add to bag +" : "Sold out"}</button>
   </article>;
@@ -62,7 +63,7 @@ export default function CollectionRouteView({ collection, initialSearch }: { col
   const [detail, setDetail] = useState<ProductDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [cartCount, setCartCount] = useState(0);
+  const { cartCount, addToCart } = useStore();
   const [notice, setNotice] = useState("");
   const [showAllPublishers, setShowAllPublishers] = useState(false);
 
@@ -142,7 +143,7 @@ export default function CollectionRouteView({ collection, initialSearch }: { col
   };
 
   function openProduct(product: Product) { setSelectedProduct(product); }
-  function addToBag(product: Product) { setCartCount((count) => count + 1); setNotice(`${product.title} added to your bag`); window.setTimeout(() => setNotice(""), 2500); }
+  function addToBag(product: Product) { addToCart(product); setNotice(`${product.title} added to your bag`); window.setTimeout(() => setNotice(""), 2500); }
   function clearFilters() { updateFilters({ publishers: [], languages: [], minimum: "", maximum: "", availability: "", search: "", sort: "manual" }); }
 
   const quickLinks = collection.handle === "mppsc" ? [
@@ -156,9 +157,9 @@ export default function CollectionRouteView({ collection, initialSearch }: { col
   return <main>
     <div className="announcement"><span className="announcement-spark">✳</span> Books for every next chapter <span className="announcement-divider">·</span> <strong>5% OFF on orders above ₹699</strong></div>
     <header className="site-header collection-header">
-      <Link className="brand" href="/"><Image src="/images/logo.png" alt="BooksNow mark" width={56} height={56} priority/><span className="brand-name">BooksNow</span></Link>
+      <Link className="brand" href="/" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link>
       <nav className="main-nav" aria-label="Main navigation"><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections/combos">Combos</Link><Link href="/collections/stationery">Stationery</Link></nav>
-      <Link className="bag-action" href="/collections/all"><span className="bag-label">Bag</span><span className="bag-count">{cartCount}</span></Link>
+      <div className="collection-header-actions"><Link href="/wishlist">Saved</Link><Link href="/account">Account</Link><Link className="bag-action" href="/cart"><span className="bag-label">Bag</span><span className="bag-count">{cartCount}</span></Link></div>
     </header>
     <DeliveryStrip/>
 

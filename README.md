@@ -2,6 +2,8 @@
 
 A front-end-only Next.js storefront for BooksNow. The local catalog contains the 500 products from the supplied scrape, their full product records, and all 936 associated product images. It does not connect to Shopify or process orders.
 
+The shopping bag and wishlist persist product IDs in browser local storage. Account, checkout, payment, order and policy routes are front-end previews only; they do not transmit customer details or process authentication, orders, refunds or payments. Connect a backend and payment provider before enabling transactions.
+
 ## Run locally
 
 ```sh
