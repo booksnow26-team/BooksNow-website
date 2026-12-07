@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
+import DeliveryStrip from "../components/DeliveryStrip";
 import { canonical, canonicalPath } from "../../lib/seo";
 
 export const metadata: Metadata = {
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return <main className="business-info-page">
-    <header><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav><Link href="/collections">Browse collections</Link><Link href="/contact">Contact</Link></nav></header>
+    <div className="announcement"><span>Sign up and get 5% off your first order.</span><Link href="/account/register">Sign up now</Link></div>
+    <header><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link><Link href="/collections">All books</Link><Link href="/contact">Contact</Link></nav></header>
+    <DeliveryStrip/>
     <article>
       <p className="eyebrow">BOOKS · LEARNING · STATIONERY</p>
       <h1>A shelf for your next step.</h1>

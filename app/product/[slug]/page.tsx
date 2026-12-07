@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import catalog from "../../../data/product-index.json";
 import productRecords from "../../../data/products.json";
 import SiteFooter from "../../components/SiteFooter";
+import DeliveryStrip from "../../components/DeliveryStrip";
 import AddToCartButton from "../../components/AddToCartButton";
 import { canonical, canonicalPath, excerpt, getConfiguredSiteUrl, plainText } from "../../../lib/seo";
 
@@ -111,7 +112,9 @@ export default async function ProductPage({ params }: PageProps) {
 
   return <main className="seo-product-page">
     <ProductJsonLd product={product}/>
-    <header className="seo-product-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><Link href="/collections">Browse collections ↗</Link></header>
+    <div className="announcement"><span>Sign up and get 5% off your first order.</span><Link href="/account/register">Sign up now</Link></div>
+    <header className="seo-product-header"><Link href="/" className="brand" aria-label="BOOKSNOW home"><Image src="/images/booksnow-horizontal.png" alt="BOOKSNOW" width={2000} height={280} priority/></Link><nav><Link href="/collections/competitive-exam-books">Exams</Link><Link href="/collections/school-books">School</Link><Link href="/collections/novel">Novels</Link><Link href="/collections/gift-items">Gifting</Link></nav><div className="seo-product-actions"><Link href="/wishlist">Saved</Link><Link href="/account">Account</Link><Link href="/cart">Bag</Link></div></header>
+    <DeliveryStrip/>
     <nav className="seo-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href="/collections">Collections</Link><span>›</span><Link href={`/collections/${categoryCollections[product.category] || "all"}`}>{product.category}</Link><span>›</span><span aria-current="page">{product.title}</span></nav>
     <article className="seo-product-detail">
       <div className="seo-product-image"><Image src={product.images[0]?.localSrc || product.image} alt={product.title} fill priority sizes="(max-width: 760px) 90vw, 44vw"/></div>
