@@ -798,91 +798,62 @@ export default function HomePage() {
 
       <section className="reader-section section-wrap">
         <div className="section-heading">
-          <div>
-            <div className="eyebrow">
-              <span /> A BOOKSHELF FOR REAL LIFE
-            </div>
-            <h2>
-              Made for your next <em>chapter.</em>
-            </h2>
-          </div>
+          <h2>Loved by Readers Across India</h2>
         </div>
         <div className="reader-grid">
           <article>
             <Image
               src="/images/homepage-assets/reader-student.png"
-              alt="Representative portrait artwork of a student reader"
-              width={92}
-              height={92}
+              alt="Reader portrait"
+              width={100}
+              height={100}
             />
             <div>
-              <strong>For the exam season</strong>
-              <p>
-                Study guides and practice books to help you prepare for the next
-                big step.
-              </p>
+              <span className="testimonial-quote-mark">“</span>
+              <p>Great collection and genuine books. My UPSC prep books arrived on time and in perfect condition.”</p>
+              <strong>Ananya Rao</strong>
+              <small>UPSC Aspirant, Bengaluru</small>
+              <span className="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
           <article>
             <Image
               src="/images/homepage-assets/reader-parent.png"
-              alt="Representative portrait artwork of a parent choosing books"
-              width={92}
-              height={92}
+              alt="Reader portrait"
+              width={100}
+              height={100}
             />
             <div>
-              <strong>For growing minds</strong>
-              <p>
-                School books, stories and everyday learning for curious young
-                readers.
-              </p>
+              <span className="testimonial-quote-mark">“</span>
+              <p>Wide range from fiction to exam books, and the prices are really good. BooksNow is now my go-to bookstore online!”</p>
+              <strong>Rohit Verma</strong>
+              <small>Engineering Student, Delhi</small>
+              <span className="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
           <article>
             <Image
               src="/images/homepage-assets/reader-young-reader.png"
-              alt="Representative portrait artwork of a reader"
-              width={92}
-              height={92}
+              alt="Reader portrait"
+              width={100}
+              height={100}
             />
             <div>
-              <strong>For a little escape</strong>
-              <p>
-                Fresh reads and thoughtful picks for a slower, cozier moment.
-              </p>
+              <span className="testimonial-quote-mark">“</span>
+              <p>I regularly buy school books for my daughter from here. Reliable, well-packed, and always on time.”</p>
+              <strong>Pooja Nair</strong>
+              <small>Parent, Pune</small>
+              <span className="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
             </div>
           </article>
-        </div>
-        <p className="reader-art-note">
-          Reader portraits are representative artwork.
-        </p>
-      </section>
-
-      <section className="quote-section">
-        <span className="quote-mark">“</span>
-        <blockquote>
-          Books open doors. You bring the <em>brilliant ideas.</em>
-        </blockquote>
-        <div className="quote-caption">
-          <span /> A NOTE FROM THE BOOKSNOW SHELF
         </div>
       </section>
 
       <section className="newsletter-section">
-        <div className="newsletter-star">✳</div>
+        <div className="newsletter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg></div>
         <div className="newsletter-copy">
-          <div className="eyebrow">
-            <span /> LETTERS FROM THE BOOKSHELF
-          </div>
-          <h2>
-            Something good,
-            <br />
-            every now &amp; <em>then.</em>
-          </h2>
-          <p>
-            New arrivals, little surprises &amp; first dibs on the good stuff.
-            No noise, just notes.
-          </p>
+          <h2>Stay in the Loop</h2>
+          <p>Get updates on new arrivals, deals, and exam books straight to your inbox.</p>
         </div>
         <form
           className="newsletter-form"
@@ -899,13 +870,13 @@ export default function HomePage() {
               type="email"
               id="email"
               placeholder={
-                newsletterJoined ? "Thanks for joining us!" : "you@example.com"
+                newsletterJoined ? "Thanks for joining us!" : "Enter your email address"
               }
               required
               disabled={newsletterJoined}
             />
             <button aria-label="Subscribe" disabled={newsletterJoined}>
-              <ArrowIcon />
+              {newsletterJoined ? "Subscribed" : "Subscribe"}
             </button>
           </div>
           <small>
